@@ -23,3 +23,17 @@ bun test tests/store/todoStore.test.ts  # Run a single test file
 **Path alias:** `@/*` maps to the repo root, so imports look like `@/app/lib/store/todoStore`.
 
 **No persistence:** State is in-memory only; there is no localStorage, database, or API layer.
+
+## Pull Requests and Code Review
+
+Use `/ship` to commit, push, and open a PR in one step.
+
+Use `/code-review` to review the current diff before or after opening a PR. Pass an effort level as the first argument (`low`, `medium`, `high`); default is medium.
+
+```bash
+/ship               # commit + push + open PR
+/code-review medium # review staged/unstaged diff at medium effort
+/code-review high   # deeper review — use before merging
+```
+
+PRs should target `main`. The PR description is generated automatically; edit it if the auto-summary misses important context (breaking changes, migration steps, non-obvious side effects).
