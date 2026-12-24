@@ -4,6 +4,7 @@ import {
   getActiveCount,
   getCompletedCount,
   clearCompleted,
+  searchTodos,
 } from "@/app/lib/logic/filterLogic";
 import type { Todo } from "@/app/lib/types/todo";
 
@@ -144,6 +145,51 @@ describe("filterLogic", () => {
 
     test("returns empty array for empty input", () => {
       const result = clearCompleted([]);
+      expect(result).toHaveLength(0);
+    });
+  });
+
+  describe("searchTodos", () => {
+    test("returns all todos when query is empty string", () => {
+      const result = searchTodos(mockTodos, "");
+      expect(result).toEqual(mockTodos);
+    });
+
+    test("returns all todos when query is whitespace only", () => {
+      const result = searchTodos(mockTodos, "   ");
+      expect(result).toEqual(mockTodos);
+    });
+
+    test("filters todos by partial text match", () => {
+      const result = searchTodos(mockTodos, "Active");
+      expect(result).toHaveLength(3);
+      expect(result.every((todo) => todo.text.includes("Active"))).toBe(true);
+    });
+
+    test("is case-insensitive", () => {
+      const result = searchTodos(mockTodos, "active");
+      expect(result).toHaveLength(3);
+    });
+
+    test("matches partial text anywhere in the string", () => {
+      const result = searchTodos(mockTodos, "todo 1");
+      expect(result).toHaveLength(2);
+      expect(result.map((t) => t.id)).toEqual(["1", "2"]);
+    });
+
+    test("returns empty array when no todos match", () => {
+      const result = searchTodos(mockTodos, "xyz-no-match");
+      expect(result).toHaveLength(0);
+    });
+
+    test("does not mutate original array", () => {
+      const original = [...mockTodos];
+      searchTodos(mockTodos, "Active");
+      expect(mockTodos).toEqual(original);
+    });
+
+    test("returns empty array for empty input", () => {
+      const result = searchTodos([], "Active");
       expect(result).toHaveLength(0);
     });
   });

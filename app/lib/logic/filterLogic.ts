@@ -44,3 +44,16 @@ export function getCompletedCount(todos: Todo[]): number {
 export function clearCompleted(todos: Todo[]): Todo[] {
   return todos.filter((todo) => !todo.completed);
 }
+
+/**
+ * Filters todos by text search query (case-insensitive)
+ * @param todos - List of todos to search
+ * @param query - Search string to match against todo text
+ * @returns Filtered array of todos whose text contains the query
+ */
+export function searchTodos(todos: Todo[], query: string): Todo[] {
+  const trimmed = query.trim();
+  if (!trimmed) return todos;
+  const lower = trimmed.toLowerCase();
+  return todos.filter((todo) => todo.text.toLowerCase().includes(lower));
+}
