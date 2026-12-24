@@ -75,6 +75,24 @@ describe("todoStore", () => {
     expect(secondState).toHaveLength(2);
   });
 
+  test("initializes with empty searchQuery", () => {
+    const store = createTodoStore();
+    expect(store.getState().searchQuery).toBe("");
+  });
+
+  test("setSearchQuery updates the search query", () => {
+    const store = createTodoStore();
+    store.getState().setSearchQuery("milk");
+    expect(store.getState().searchQuery).toBe("milk");
+  });
+
+  test("setSearchQuery can be cleared back to empty string", () => {
+    const store = createTodoStore();
+    store.getState().setSearchQuery("milk");
+    store.getState().setSearchQuery("");
+    expect(store.getState().searchQuery).toBe("");
+  });
+
   test("complete workflow: add, toggle, delete", () => {
     const store = createTodoStore();
 

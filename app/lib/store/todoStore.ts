@@ -6,18 +6,21 @@ import { clearCompleted as clearCompletedLogic } from "@/app/lib/logic/filterLog
 export interface TodoStore {
   todos: Todo[];
   filter: FilterType;
+  searchQuery: string;
   addTodo: (text: string) => void;
   deleteTodo: (id: string) => void;
   toggleTodo: (id: string) => void;
   editTodo: (id: string, newText: string) => void;
   setFilter: (filter: FilterType) => void;
   clearCompleted: () => void;
+  setSearchQuery: (query: string) => void;
 }
 
 export const createTodoStore = () => {
   return create<TodoStore>((set) => ({
     todos: [],
     filter: "all",
+    searchQuery: "",
     addTodo: (text: string) =>
       set((state) => ({ todos: addTodo(state.todos, text) })),
     deleteTodo: (id: string) =>
@@ -30,6 +33,8 @@ export const createTodoStore = () => {
       set({ filter }),
     clearCompleted: () =>
       set((state) => ({ todos: clearCompletedLogic(state.todos) })),
+    setSearchQuery: (query: string) =>
+      set({ searchQuery: query }),
   }));
 };
 
